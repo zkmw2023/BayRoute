@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BayRoute 湾行</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI Greater Bay Area Route Planner</p>
+          <h1>BayRoute 湾行</h1>
+          <p class="subtitle">根据时间、兴趣、天气和出发地点，为青少年生成香港与大湾区城市探索路线。</p>
+        </div>
+        <div class="hero-card" id="heroCard">
+          <span>今日灵感</span>
+          <strong>离岛历史与自然一日探索</strong>
+          <p>自然 / 历史 / 学生预算 / 多云友好</p>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="routeForm" class="panel form-panel">
+          <div class="section-title">
+            <span>01</span>
+            <h2>输入偏好</h2>
+          </div>
+
+          <label>
+            城市 / 区域
+            <select name="region">
+              <option>香港离岛</option>
+              <option>深圳科技与城市生活</option>
+              <option>广州岭南文化</option>
+              <option>澳门历史城区</option>
+              <option>大湾区跨城探索</option>
+            </select>
+          </label>
+
+          <div class="grid two">
+            <label>
+              游玩时间
+              <select name="duration">
+                <option>一天</option>
+                <option>半天</option>
+                <option>两天一夜</option>
+              </select>
+            </label>
+            <label>
+              天气
+              <select name="weather">
+                <option>多云</option>
+                <option>晴天</option>
+                <option>小雨</option>
+                <option>炎热</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            出发地点
+            <input name="start" value="中环" placeholder="例如：中环、深圳北、学校附近" />
+          </label>
+
+          <label>
+            出行风格
+            <select name="style">
+              <option>轻松但有内容</option>
+              <option>学生预算</option>
+              <option>运动户外型</option>
+              <option>文化深度型</option>
+              <option>拍照打卡型</option>
+            </select>
+          </label>
+
+          <fieldset>
+            <legend>兴趣偏好</legend>
+            <div class="chips">
+              <label><input type="checkbox" name="interests" value="历史" checked />历史</label>
+              <label><input type="checkbox" name="interests" value="自然" checked />自然</label>
+              <label><input type="checkbox" name="interests" value="科技" />科技</label>
+              <label><input type="checkbox" name="interests" value="运动" />运动</label>
+              <label><input type="checkbox" name="interests" value="美食" />美食</label>
+              <label><input type="checkbox" name="interests" value="拍照" checked />拍照</label>
+              <label><input type="checkbox" name="interests" value="传统文化" />传统文化</label>
+            </div>
+          </fieldset>
+
+          <label>
+            特殊需求
+            <textarea name="needs" rows="3" placeholder="例如：少走路、适合雨天、预算有限、适合长者同行">学生预算，不要太贵，路线顺路</textarea>
+          </label>
+
+          <button type="submit" id="submitButton">生成路线</button>
+          <p class="hint">未配置 API key 时会展示内置示例；配置后由 DeepSeek 生成路线。</p>
+        </form>
+
+        <section class="panel result-panel">
+          <div class="section-title">
+            <span>02</span>
+            <h2>路线结果</h2>
+          </div>
+          <div id="status" class="status">填写左侧偏好，生成一条适合自己的湾区探索路线。</div>
+          <div id="result" class="result"></div>
+        </section>
+      </section>
+    </main>
+
+    <div id="shareModal" class="share-modal" aria-hidden="true">
+      <div class="share-modal-backdrop" data-close-share></div>
+      <section class="share-modal-panel" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+        <div class="share-modal-head">
+          <div>
+            <p>Share Card Preview</p>
+            <h2 id="shareModalTitle">路线分享卡片</h2>
+          </div>
+          <button type="button" class="icon-button" data-close-share aria-label="关闭">×</button>
+        </div>
+        <canvas id="shareCanvas" width="900" height="1200"></canvas>
+        <div class="share-actions">
+          <button type="button" id="downloadJpgButton">保存 JPG</button>
+          <button type="button" class="secondary-button" data-close-share>返回修改</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
